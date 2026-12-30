@@ -7,6 +7,12 @@ The applications use [MeshCore](https://github.com/meshcore-dev/MeshCore) as a l
 ## PB_C3SuperMini_SX127x_repeater
 It is a 'simple_repeater' application for ESP32-C3 SuperMini board and SX127x radio chip.
 
+The repeater includes the MeshCore ESP-NOW bridge, which is enabled by default on a new installation.
+Configure it through the repeater CLI with
+`get bridge.type`, `get bridge.enabled`, `set bridge.channel <1-14>`, `set bridge.secret <secret>` (1-15 characters) and `set bridge.enabled on`.
+Both ends must use the same channel and nonempty secret. Existing saved settings may need to be updated after installing the firmware.
+The MeshCore bridge uses XOR for its secret; it doesnot provide strong encryption.
+
 ## PB_C3SuperMini_SX127x_sensor_1w
 It is extended version of 'simple_sensor' application for ESP32-C3 SuperMini board and SX127x radio chip.
 It uses 1-Wire bus and DallasTemperature lib for reading temperature sensors.
